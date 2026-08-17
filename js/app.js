@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  if (typeof window === 'undefined' || !window.map) {
+  if (typeof window === 'undefined' || !window.L) {
     // app.js is browser-only.
     throw new Error('app.js requires a browser DOM and Leaflet (window.L).');
   }
@@ -46,11 +46,13 @@
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
 
-  map.locate({ setView: false }).then(function (loc) {
+  map.locate({ setView: false });
+  map.on('locationfound', function (loc) {
     startLatLng = L.latLng(loc.latlng.lat, loc.latlng.lng);
     map.setView(startLatLng, 13);
     toast('Ubicaci&oacute;n obtenida: la ruta se ancla all&#xed;.');
-  }).catch(function () {
+  });
+  map.on('locationerror', function () {
     startLatLng = L.latLng(40.4168, -3.7038);
     toast('Sin geolocalizaci&oacute;n: se ancla en Madrid centro.');
   });
