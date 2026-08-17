@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Map Route Drawer — imagen → ruta GPS</title>
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <div id="panel">
+    <div class="panel-head">
+      <div class="brand">
+        <strong style="font-size:18px">&#128506;</strong>
+        <h1>Map Route Drawer</h1>
+      </div>
+      <button id="collapse" class="icon-btn" title="Plegar / desplegar">&ndash;</button>
+    </div>
+
+    <div class="panel-body">
+      <div class="dropzone" id="drop">
+        <span>Arrastra, haz clic o pega <kbd>Ctrl+V</kbd> una imagen</span>
+        <img id="preview" alt="" />
+        <input type="file" id="file" accept="image/*" hidden />
+      </div>
+
+      <label>Resoluci&oacute;n de celdas <span class="val" id="resVal">20</span></label>
+      <input type="range" id="res" min="8" max="48" value="20" />
+
+      <label>Umbral de tinta <span class="val" id="thrVal">50</span></label>
+      <input type="range" id="thr" min="2" max="98" value="50" />
+
+      <label>Granularidad (m/celda) <span class="val" id="gmVal">30</span></label>
+      <input type="range" id="gm" min="5" max="200" value="30" />
+
+      <label>Modo de tinta</label>
+      <select id="mode">
+        <option value="auto">Auto</option>
+        <option value="dark">Ink oscura (sobre claro)</option>
+        <option value="light">Ink clara (sobre oscuro)</option>
+        <option value="transparent">Transparencia (PNG)</option>
+      </select>
+
+      <div class="actions">
+        <button id="fit" class="btn" title="Centrar mapa en la ruta">Encajar mapa</button>
+      </div>
+
+      <div id="stats">
+        Celdas tinta: <span class="n" id="c-ink">0</span><br />
+        Puntos ruta: <span class="n" id="c-pts">0</span><br />
+        Distancia: <span class="n" id="c-dist">0 km</span><br />
+        Extensi&oacute;n: <span class="n" id="c-ext">0 m</span>
+      </div>
+
+      <div class="actions">
+        <button id="download" class="btn primary" disabled>Descargar GPX &#11015;</button>
+      </div>
+
+      <label>Demos (prueba r&aacute;pida)</label>
+      <div class="demos" id="demos"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/image2route.js"></script>
+  <script src="js/gpx.js"></script>
+  <script src="js/demoImages.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
